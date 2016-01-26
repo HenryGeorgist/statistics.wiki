@@ -3,5 +3,15 @@ MomentFunctions is a package designed to consume data and utilize numerical algo
 ## Method of Moments
 Method of Moments describes a dataset with the mean, standard deviation, skew, and kurtosis parameters. The mean is derived by taking the average of the data which is a way of saying, the data is summed and then divided by the number of elements in the dataset.  Standard of deviation describes the second moment, it is evaluated by summing how far each data record is from the mean, squaring that distance, dividing by the number of elements in the dataset (minus 1), and then taking the square root of the result. Skew describes how symmetric the data is, it helps to explain if the majority of the data is equivalently close to the mean on both sides, or if one side has the data more spread out than the other.  Datasets with skews that are not equal to zero will generally have the mean != median. Skew involves multiplying differences also. Finally, the kurtosis describes how much data is close to the center of the dataset compared to the edges of the dataset.  Kurtosis is evaluated using multiplication of distances again... In method of moments, the moments are derived in such a way that values far from the mean can have more influence over the moments than values that are close to the mean.
 
+### Basic Product Moments
+The class BasicProductMoments utilizes an inline algorithm for calculating mean, standard of deviation, min, max, and count.  This equation does not require the programmer to store the array of data that produced it.  This means that very large amounts of data can be processed with very small memory burden.
+To assist in monte carlo programs, convergence tests have been added to this class so that a user can set a tolerance on a user specified confidence limit to determine if enough iterations have been accomplished to satisfy convergence criteria.
+
+### Basic Product Moments Histogram
+The class BasicProductMomentHistogram extends BasicProductMoments and overrides the AddObservation methodology so that a histogram of the data is created as each new observation is added.  The histogram is initialized with a guess to the min and max of the data, but if the min or max is exceeded additional bins are added to accommodate.
+
+### ProductMoments
+The ProductMoments class calculates mean standard deviation, skew, and kurtosis in a more traditional way.  The data is passed through a constructor, all of the processing happens in the constructor and the data is discarded.  This means that the memory footprint of ProductMoments is very small, however, due to the complexity of skew and kurtosis, observations cannot be added to this class after the constructor has been called.
+
 ## Linear Moments
 Linear Moments seek to describe data in such a way as to treat each datapoint with equal value.  Linear moments are described with the moments L1, L2, L3 and L4.  L1 is equivalent to the mean of standard method of moments.  L2 is equivalent to the coefficient of variation (standard deviation divided by the mean).  Linear moments get combined into parameters called T1, T2, and T3 to help describe the nature of the data.  
